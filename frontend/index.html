@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aero 新品展示平台 — Hardware Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/aero-showcase.css" />
+</head>
+<body class="aero-page">
+  <header class="aero-topbar">
+    <div class="aero-topbar-inner">
+      <div class="aero-brand-row">
+        <a href="/index.html" class="aero-brand">
+          <span class="aero-brand-mark" aria-hidden="true">A/</span>
+          <span class="aero-brand-text">
+            <span class="aero-brand-name">Aero Hardware Index</span>
+            <span class="aero-brand-sub">SERIES 2026 · TAIWAN</span>
+          </span>
+        </a>
+        <nav class="aero-nav" aria-label="主要導覽">
+          <a href="/index.html" class="active">產品展示</a>
+          <a href="/inquiry.html">客戶詢價</a>
+          <a href="/admin.html">後台管理</a>
+        </nav>
+      </div>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+  </header>
+
+  <section class="aero-masthead">
+    <div class="aero-masthead-inner">
+      <div class="aero-masthead-lead">
+        <div class="aero-kicker">
+          <span class="aero-kicker-dot" aria-hidden="true"></span>
+          <span>JACK'S PRODUCT LINEUP · EDITION 2026</span>
+        </div>
+        <h1>Aero 新品展示平台</h1>
+        <p class="aero-masthead-desc">
+          專為企業採購與高效率工作流設計的硬體規格目錄。即時檢視技術參數、依裝置分類篩選，並快速建立採購詢價暫存清單。
+        </p>
+      </div>
+
+      <div class="aero-masthead-meta" aria-label="目錄規格摘要">
+        <div class="aero-meta-cell">
+          <span class="aero-meta-label">01 / CATALOG STATUS</span>
+          <span class="aero-meta-value" id="catalog-count">載入中</span>
+        </div>
+        <div class="aero-meta-cell">
+          <span class="aero-meta-label">02 / LEAD TIME</span>
+          <span class="aero-meta-value">3–5 工作天</span>
+        </div>
+        <div class="aero-meta-cell">
+          <span class="aero-meta-label">03 / CURRENCY</span>
+          <span class="aero-meta-value">TWD (NT$)</span>
+        </div>
+        <div class="aero-meta-cell">
+          <span class="aero-meta-label">04 / INQUIRY MODE</span>
+          <span class="aero-meta-value">企業 / 教育專案</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="aero-toolbar">
+    <div class="aero-toolbar-inner">
+      <div class="aero-category-pills" role="group" aria-label="快速分類篩選">
+        <button type="button" class="aero-pill is-active" data-category="全部">全部</button>
+        <button type="button" class="aero-pill" data-category="輸入裝置">輸入裝置</button>
+        <button type="button" class="aero-pill" data-category="簡報配件">簡報配件</button>
+        <button type="button" class="aero-pill" data-category="儲存裝置">儲存裝置</button>
+        <button type="button" class="aero-pill" data-category="音訊裝置">音訊裝置</button>
+        <button type="button" class="aero-pill" data-category="電腦主機">電腦主機</button>
+      </div>
+
+      <div class="aero-search-controls">
+        <label class="aero-select-wrap" for="category-select">
+          <span>分類</span>
+          <select id="category-select">
+            <option value="全部">全部</option>
+            <option value="輸入裝置">輸入裝置</option>
+            <option value="簡報配件">簡報配件</option>
+            <option value="儲存裝置">儲存裝置</option>
+            <option value="音訊裝置">音訊裝置</option>
+            <option value="電腦主機">電腦主機</option>
+          </select>
+        </label>
+        <div class="aero-search-box">
+          <input
+            type="text"
+            id="keyword-input"
+            placeholder="輸入產品名稱或規格..."
+            aria-label="關鍵字搜尋"
+          />
+          <button type="button" id="btn-search" class="aero-btn-filter">篩選</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="aero-workspace">
+    <section class="aero-catalog-section" aria-labelledby="catalog-heading">
+      <div class="aero-catalog-header">
+        <div class="aero-catalog-title-wrap">
+          <span class="aero-section-code">INDEX // SPEC SHEET</span>
+          <h2 id="catalog-heading" class="aero-catalog-title">Aero 新品規格與篩選</h2>
+        </div>
+        <div class="aero-catalog-tools">
+          <span id="result-count" class="aero-result-count"></span>
+          <div class="aero-view-switch" role="group" aria-label="檢視模式切換">
+            <button type="button" class="aero-view-btn is-active" data-view="grid" title="圖文目錄檢視">
+              目錄
+            </button>
+            <button type="button" class="aero-view-btn" data-view="list" title="條列規格檢視">
+              規格表
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="product-grid" class="aero-grid">
+        <div class="aero-state-box">載入中...</div>
+      </div>
+    </section>
+
+    <aside class="aero-draft-rail" aria-labelledby="draft-heading">
+      <div class="aero-draft-tape" aria-hidden="true">
+        <span>REQUISITION SLIP</span>
+        <span>AERO-2026</span>
+      </div>
+      <div class="aero-draft-header">
+        <div>
+          <span class="aero-draft-kicker">PROCUREMENT DRAFT</span>
+          <h2 id="draft-heading">詢價暫存清單</h2>
+        </div>
+        <span id="draft-count" class="aero-draft-badge">0 項</span>
+      </div>
+
+      <ul id="draft-list" class="aero-draft-list">
+        <li class="muted">尚未加入任何產品</li>
+      </ul>
+
+      <div class="aero-draft-footer">
+        <div class="aero-draft-summary">
+          <span class="aero-draft-summary-label">預估小計（未含運）</span>
+          <span id="draft-total" class="aero-draft-summary-total">NT$ 0</span>
+        </div>
+        <a id="draft-inquiry-link" href="/inquiry.html" class="aero-draft-cta">前往線上詢價單</a>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+/* Aero Hardware Showcase — Swiss-Industrial Editorial Catalog */
+:root {
+  --bg-paper: #f2efe9;
+  --bg-surface: #faf8f4;
+  --bg-studio: #eae6dc;
+  --bg-ink: #121316;
+  --bg-ink-soft: #1d1f24;
+  --text-primary: #121316;
+  --text-secondary: #52555c;
+  --text-muted: #7f838c;
+  --border-hairline: #d6d0c4;
+  --border-strong: #121316;
+  --accent: #d9481e;
+  --accent-hover: #b83813;
+  --accent-tint: rgba(217, 72, 30, 0.09);
+  --ok-green: #1f6b48;
+  --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.aero-page {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Utility & Navigation Bar */
+.aero-topbar {
+  background-color: var(--bg-ink);
+  color: #f2efe9;
+  border-bottom: 1px solid #2a2c32;
+}
+
+.aero-topbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.aero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.aero-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.aero-brand-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  letter-spacing: -0.03em;
+}
+
+.aero-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.aero-brand-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.aero-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #8b8f99;
+  margin-top: 2px;
+}
+
+.aero-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aero-nav a {
+  color: #adb1ba;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.aero-nav a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.aero-nav a.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* User Panel in Topbar */
+.aero-topbar .user-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #d0d3d9;
+}
+
+.aero-topbar .user-panel input {
+  width: 94px;
+  padding: 5px 8px;
+  background: #212328;
+  border: 1px solid #383b43;
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.aero-topbar .user-panel input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.aero-topbar .user-panel button {
+  padding: 5px 12px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.aero-topbar .user-panel button:hover {
+  background: var(--accent-hover);
+}
+
+/* Editorial Masthead */
+.aero-masthead {
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.aero-masthead-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 36px 28px 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.9fr);
+  gap: 36px;
+  align-items: end;
+}
+
+.aero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.aero-kicker-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.aero-masthead h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.aero-masthead-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-width: 56ch;
+}
+
+.aero-masthead-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.aero-meta-cell {
+  padding: 13px 15px;
+  border-right: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+}
+
+.aero-meta-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.aero-meta-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Sticky Filter Toolbar */
+.aero-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(242, 239, 233, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.aero-toolbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.aero-category-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aero-pill {
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  padding: 6px 13px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.aero-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.aero-pill.is-active {
+  background: var(--bg-ink);
+  border-color: var(--bg-ink);
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.aero-search-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aero-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.aero-select-wrap select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.aero-search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.aero-search-box:focus-within {
+  border-color: var(--border-strong);
+}
+
+.aero-search-box input {
+  border: none;
+  outline: none;
+  padding: 7px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  width: 215px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.aero-btn-filter {
+  border: none;
+  border-left: 1px solid var(--border-hairline);
+  background: var(--bg-ink);
+  color: #ffffff;
+  padding: 7px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.aero-btn-filter:hover {
+  background: var(--accent);
+}
+
+/* Main Workspace */
+.aero-workspace {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 28px 28px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 28px;
+  align-items: start;
+}
+
+.aero-catalog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.aero-section-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.aero-catalog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.aero-catalog-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aero-result-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.aero-view-switch {
+  display: inline-flex;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.aero-view-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.aero-view-btn + .aero-view-btn {
+  border-left: 1px solid var(--border-hairline);
+}
+
+.aero-view-btn.is-active {
+  background: var(--bg-ink);
+  color: #ffffff;
+}
+
+/* Product Grid — Architectural Drafting Cards */
+.aero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.aero-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.aero-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+/* Flagship Featured Card */
+.aero-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(0, 1fr);
+  border-color: var(--border-strong);
+}
+
+.aero-card-media {
+  position: relative;
+  background-color: var(--bg-studio);
+  background-image: radial-gradient(#cbc4b5 1px, transparent 1px);
+  background-size: 16px 16px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.aero-card.is-featured .aero-card-media {
+  aspect-ratio: auto;
+  min-height: 310px;
+  border-bottom: none;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.aero-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aero-card:hover .aero-card-media img {
+  transform: scale(1.035);
+}
+
+.aero-card-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(18, 19, 22, 0.9);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+}
+
+.aero-card-seq {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(18, 19, 22, 0.55);
+  background: rgba(250, 248, 244, 0.85);
+  padding: 2px 6px;
+  border: 1px solid var(--border-hairline);
+}
+
+.aero-card-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.aero-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.aero-category-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-tint);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.aero-feature-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+.aero-card-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.aero-card.is-featured .aero-card-title {
+  font-size: 25px;
+}
+
+.aero-card-specs {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.aero-spec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.aero-spec-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.aero-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.aero-price {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.aero-price-currency {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.aero-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aero-btn-secondary {
+  padding: 8px 13px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.aero-btn-secondary:hover {
+  background: var(--bg-paper);
+}
+
+.aero-btn-secondary.is-added {
+  background: var(--ok-green);
+  border-color: var(--ok-green);
+  color: #ffffff;
+}
+
+.aero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--bg-ink);
+  color: #ffffff;
+  border: 1px solid var(--bg-ink);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.aero-btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Specification Table / List View */
+.aero-grid.is-list {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.aero-grid.is-list .aero-card,
+.aero-grid.is-list .aero-card.is-featured {
+  grid-column: auto;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  border-color: var(--border-hairline);
+}
+
+.aero-grid.is-list .aero-card:hover {
+  border-color: var(--border-strong);
+  transform: none;
+}
+
+.aero-grid.is-list .aero-card-media {
+  aspect-ratio: auto;
+  min-height: 128px;
+  border-bottom: none;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.aero-grid.is-list .aero-card-seq {
+  display: none;
+}
+
+.aero-grid.is-list .aero-card-body {
+  padding: 14px 18px;
+}
+
+.aero-grid.is-list .aero-card-title {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.aero-grid.is-list .aero-card-specs {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.aero-grid.is-list .aero-spec-chips {
+  margin-bottom: 10px;
+}
+
+/* Sticky Requisition Draft Rail */
+.aero-draft-rail {
+  position: sticky;
+  top: 76px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.aero-draft-tape {
+  background: var(--bg-ink);
+  color: #f2efe9;
+  padding: 7px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.aero-draft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.aero-draft-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.aero-draft-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.aero-draft-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.aero-draft-list {
+  list-style: none;
+  margin: 0;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.aero-draft-list li.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px 10px;
+  text-align: center;
+  border: 1px dashed var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.aero-draft-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.aero-draft-item-info {
+  min-width: 0;
+}
+
+.aero-draft-item-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.aero-draft-item-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 2px 0;
+}
+
+.aero-draft-item-price {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.aero-draft-remove {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.aero-draft-remove:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.aero-draft-footer {
+  padding: 14px 18px 18px;
+  background: var(--bg-paper);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.aero-draft-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.aero-draft-summary-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.aero-draft-summary-total {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.aero-draft-cta {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  text-align: center;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease;
+}
+
+.aero-draft-cta:hover {
+  background: var(--accent-hover);
+}
+
+/* Empty & Loading States */
+.aero-state-box {
+  grid-column: 1 / -1;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-hairline);
+  padding: 44px 24px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .aero-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .aero-draft-rail {
+    position: static;
+  }
+}
+
+@media (max-width: 780px) {
+  .aero-masthead-inner {
+    grid-template-columns: 1fr;
+    padding: 24px 18px;
+  }
+
+  .aero-topbar-inner,
+  .aero-toolbar-inner,
+  .aero-workspace {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .aero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aero-card.is-featured,
+  .aero-grid.is-list .aero-card,
+  .aero-grid.is-list .aero-card.is-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .aero-card.is-featured .aero-card-media,
+  .aero-grid.is-list .aero-card-media {
+    min-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .aero-search-box input {
+    width: 155px;
+  }
+}
