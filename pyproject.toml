@@ -1,0 +1,14 @@
+[project]
+name = "aero-platform-mpa"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.vercel]
+entrypoint = "backend.app.main:app"
